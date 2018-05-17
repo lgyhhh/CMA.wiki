@@ -70,6 +70,32 @@ public class PersonnelTesting{
     private String auditor;  //审核人
     private String auditTime;//审核时间 
 }
+
+获取全部人员考核信息：peoplemanagement/PersonnelTesting/getAll
+        //GET
+        //前端：无
+        //后端返回：JSON数组[{},{},...]
+
+添加人员考核信息：peoplemanagement/PersonnelTesting/addJson
+        //POST
+        //前端：一个完整的PersonnelTesting{name:xxx,time:xxx,...,auditTime:xxx}
+        //后端：需要判断file是否为空，添加成功返回字符串“ok”
+
+删除指定人员考核信息：peoplemanagement/PersonnelTesting/delete
+        //POST
+        //前端：{name:xxx}
+        //后端：删除名字为“xxx”的人员考核信息，返回“ok”
+
+修改指定人员考核信息：peoplemanagement/PersonnelTesting/modified
+        //POST
+        //前端：JSON数组[{name:xxx},{personneltesting对象}]
+        //后端：返回“ok”
+
+查询指定人员考核信息：peoplemanagement/PersonnelTesting/querybyname?name=xxx
+        //GET
+        //前端：名字包含在url里
+        //后端：返回考核名称为“xxx”的人员考核信息，[{},{},...,{}]
+
 ```
 
 #### 岗位资质和授权 
