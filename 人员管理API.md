@@ -86,6 +86,7 @@ public class PostManage{
     private String comfirmPerson; //确认人
     private String comfirmDate;   //确认日期
 }
+
 获取所有被授权人信息：peoplemanagement/PostManage/getAll
     //GET
     //前端：无
@@ -112,8 +113,7 @@ public class PostManage{
 
 ```java
 public class ResigningStaff{
-    private String name;          //姓名
-    private String gender;        //性别                          
+    private String name;          //姓名                      
     private String title;         //职称
     private String degree;        //文化程度
     private String major          //所学专业
@@ -121,5 +121,26 @@ public class ResigningStaff{
     private String position;      //岗位
     private String resignDate;    //离任日期
 }
+
+获取所有离任人员信息：peoplemanagement/ResigningStaff/getAll
+    //GET
+    //前端：无
+    //后端返回：JSON数组[{},{},...]
+添加离任人员信息：peoplemanagement/ResigningStaff/addJson
+    //POST
+    //前端：一个完整的PostManage{name:xxx,title:xxx...resignDate:xxx}
+    //后端：需要判断file是否为空，添加成功返回字符串"ok"
+删除指定离任人员：peoplemanagement/ResigningStaff/delete
+    //POST
+    //前端：{name:xxx}
+    //后端：删除所有名字为xxx的人，返回"ok"
+修改指定离任人员：peoplemanagement/ResigningStaff/modified
+    //POST
+    //前端：JSON数组，[{name:xxx},{ResigningStaff对象}]
+    //后端：返回"ok"
+查询指定离任人员：peoplemanagement/ResigningStaff/querybyname?name=xxx
+    //GET
+    //前端：名字写在url里了
+    //后端：返回所有名为xxx的人
 ```
 
