@@ -8,15 +8,41 @@ public class PersonnelFile{
     private String position;    //职位
     private String id;          //档案编号
     private String location;    //档案位置
-    private String fileImage;   //档案扫描件（图片在服务器的位置）
+    private FILE fileImage;   //档案扫描件（图片在服务器的位置）
 }
-//供参考，需要5个API(第一个请求是get,后面全是post)
-获取全部人员信息：peoplemanagement/PersonnelFile/getAll    //前端：。后端返回：JSON数组
-获取特定人员的扫描件：peoplemanagement/PersonnelFile/getPicture //前端：
-添加人员的个人信息：peoplemanagement/PersonnelFile/addJson    //添加PersonnelFile信息
-添加人员的图片：peoplemanagement/PersonnelFile/addPicture  //添加对应的图片
-删除指定人员：peoplemanagement/PersonnelFile/delete    //删除（同时删除信息和图片)
+
+获取全部人员信息：peoplemanagement/PersonnelFile/getAll    
+	//GET
+	//前端：无
+	//后端返回：JSON数组[{},{},...]，带图片
+获取全部人员信息（FILE=NULL）：peoplemanagement/PersonnelFile/getAllwithoutpics    
+	//GET
+	//前端：无
+	//后端返回：JSON数组[{},{},...]，不带图片
+获取特定人员的扫描件：peoplemanagement/PersonnelFile/getPicture 
+	//GET
+	//前端：人员姓名，{name:"xxxx"}。
+	//后端返回：所有同名的人员的扫描件，JSON数组，[{fileImage:xxx},{},...]
+添加人员的个人信息：peoplemanagement/PersonnelFile/addJson    
+	//POST
+	//前端：一个完整的PersonalFile{key:xxx,name:xxx,...,fileImage:xxx}
+	//后端：需要判断file是否为空，添加成功返回字符串"ok"
+添加人员的图片：peoplemanagement/PersonnelFile/addPicture  
+	//POST
+	//前端：{name:xxx,fileImage:xxx}，
+	//后端：返回"ok"
+删除指定人员：peoplemanagement/PersonnelFile/delete    
+	//POST
+	//前端：{name:xxx}
+	//后端：删除所有名字为xxx的人，返回"ok"
 修改指定人员：peoplemanagement/PersonnelFile/modified  //修改（针对修改基础信息，图片暂定不可修改）
+	//POST
+	//前端：JSON数组，[{name:xxx},{personnelfile对象}]
+	//后端：返回"ok"
+查询指定人员：peoplemanagement/PersonnelFile/querybyname?name=xxx
+	//GET
+	//前端：名字写在url里了
+	//后端：返回所有名为xxx的人，[{},{},...]，带图片！
 ```
 
 #### 人员培训管理
