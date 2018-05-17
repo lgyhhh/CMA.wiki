@@ -87,25 +87,25 @@ public class PostManage{
     private String comfirmDate;   //确认日期
 }
 获取所有被授权人信息：peoplemanagement/PostManage/getAll
-//GET
-//前端：无
-//后端返回：JSON数组[{},{},...]
+    //GET
+    //前端：无
+    //后端返回：JSON数组[{},{},...]
 添加被授权人信息：peoplemanagement/PostManage/addJson
-//POST
-//前端：一个完整的PostManage{name:xxx,title:xxx...comfirmDate:xxx}
-//后端：需要判断file是否为空，添加成功返回字符串"ok"
+    //POST
+    //前端：一个完整的PostManage{name:xxx,title:xxx...comfirmDate:xxx}
+    //后端：需要判断file是否为空，添加成功返回字符串"ok"
 删除指定被授权人：peoplemanagement/PostManage/delete
-//POST
-//前端：{name:xxx}
-//后端：删除所有名字为xxx的人，返回"ok"
+    //POST
+    //前端：{name:xxx}
+    //后端：删除所有名字为xxx的人，返回"ok"
 修改指定被授权人：peoplemanagement/PostManage/modified
-//POST
-//前端：JSON数组，[{name:xxx},{PostManage对象}]
-//后端：返回"ok"
+    //POST
+    //前端：JSON数组，[{name:xxx},{PostManage对象}]
+    //后端：返回"ok"
 查询指定被授权人：peoplemanagement/PostManage/querybyname?name=xxx
-//GET
-//前端：名字写在url里了
-//后端：返回所有名为xxx的人,[{},{},...]
+    //GET
+    //前端：名字写在url里了
+    //后端：返回所有名为xxx的人,[{},{},...]
 ```
 
 #### 离任人员管理 
