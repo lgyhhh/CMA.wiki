@@ -2,28 +2,31 @@
 
 ```java
 public class PersonnelFile{ 
-    private Long key;         //web端用listview检索，对于安卓端无实际意义。
+    private string key;         //web端用listview检索，对于安卓端无实际意义。
     private String name;	    //名称
     private String department;	//部门
     private String position;    //职位
     private String id;          //档案编号
     private String location;    //档案位置
-    private String fileImage;   //档案扫描件（图片在服务器的位置）
+    private FILE fileImage;   //档案扫描件（图片在服务器的位置）
 }
 
 获取全部人员信息：peoplemanagement/PersonnelFile/getAll    
 	//GET
 	//前端：无
-	//后端返回：JSON数组[{},{},...]，带图片的url
-
+	//后端返回：JSON数组[{},{},...]，带图片
+获取全部人员信息（FILE=NULL）：peoplemanagement/PersonnelFile/getAllwithoutpics    
+	//GET
+	//前端：无
+	//后端返回：JSON数组[{},{},...]，不带图片
 获取特定人员的扫描件：peoplemanagement/PersonnelFile/getPicture 
 	//GET
 	//前端：人员姓名，{name:"xxxx"}。
 	//后端返回：所有同名的人员的扫描件，JSON数组，[{fileImage:xxx},{},...]
 添加人员的个人信息：peoplemanagement/PersonnelFile/addJson    
 	//POST
-	//前端：一个完整的PersonalFile,JSON,{key:xxx,name:xxx,...,fileImage:null}
-	//后端：添加成功返回字符串"ok"
+	//前端：一个完整的PersonalFile{key:xxx,name:xxx,...,fileImage:xxx}
+	//后端：需要判断file是否为空，添加成功返回字符串"ok"
 添加人员的图片：peoplemanagement/PersonnelFile/addPicture  
 	//POST
 	//前端：{name:xxx,fileImage:xxx}，
@@ -53,6 +56,32 @@ public class PersonnelTraining{
     private String content;  //培训内容
     private String remarks;  //备注
 }
+
+获取全部的人员培训信息：peoplemanagement/PersonnelTraining/getAll
+	//GET
+	//前端：无
+	//后端返回：JSON数组[{},......,{}]
+
+添加人员培训信息：peoplemanagement/PersonnelTraining/addJson
+	//POST
+	//前端：PersonnelTraining的对象信息，包括{name:xxx,......,remarks:xxx}
+	//后端：判断被添加对象的成员信息name、time、location、speaker和content全部不为空，然后扫描已有的全部培训信息避免重复添加
+
+修改人员培训信息：peoplemanagement/PersonnelTraining/modify
+	//POST
+	//前端：JSON数组[{name:xxx},{PersonnelTraining Object}]
+	//后端：按name检索出匹配的对象，返回修改成功与否的提示信息
+
+查询人员培训信息：peoplemanagement/PersonnelTraining/querybyname?name=xxx
+	//GET
+	//前端：名字包含在url中
+	//后端：返回所有培训名称匹配的培训信息对象数组，[{},......,{}]
+
+删除人员培训信息：peoplemanagement/PersonnelTraining/delete
+	//POST
+	//前端：{name:xxx,time:xxx,location:xxx,speaker:xxx,content:xxx}
+	//后端：删除与前端信息完全匹配的对象，返回删除成功与否的提示信息
+
 ```
 
 #### 人员考核管理
