@@ -102,7 +102,7 @@ public class StaffTesting{
         //前端：无
         //后端返回：JSON数组[{},{},...]
 
-添加人员考核信息：/StaffTesting/addJson
+添加人员考核信息：/StaffTesting/addStaff
         //POST
         //前端：一个完整的PersonnelTesting{name:xxx,time:xxx,...,auditTime:xxx}
         //后端：需要判断file是否为空，添加成功返回字符串“ok”
@@ -112,7 +112,7 @@ public class StaffTesting{
         //前端：{name:xxx}
         //后端：删除名字为“xxx”的人员考核信息，返回“ok”
 
-修改指定人员考核信息：/StaffTesting/modified
+修改指定人员考核信息：/StaffTesting/modify
         //POST
         //前端：JSON数组[{name:xxx},{personneltesting对象}]
         //后端：返回“ok”
