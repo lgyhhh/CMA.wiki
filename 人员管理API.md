@@ -79,8 +79,8 @@ public class StaffTraining{
 
 删除人员培训信息：/StaffTraining/delete
 	//POST
-	//前端：{name:xxx,time:xxx,location:xxx,speaker:xxx,content:xxx}
-	//后端：删除与前端信息完全匹配的对象，返回删除成功与否的提示信息
+	//前端：{name:xxx}
+	//后端：删除name为xxx的人员培训信息，返回删除成功与否的提示信息
 
 ```
 
