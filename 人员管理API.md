@@ -37,7 +37,7 @@ public class StaffFile{
 	//后端：删除所有名字为xxx的人，返回"ok"
 修改指定人员：/StaffFile/modify  //修改（针对修改基础信息，图片暂定不可修改）
 	//POST
-	//前端：JSON数组，[{name:xxx},{personnelfile对象}]
+	//前端：JSON数组，[{name:xxx},{StaffFile对象}]
 	//后端：返回"ok"
 查询指定人员：/StaffFile/querybyname?name=xxx
 	//GET
@@ -69,7 +69,7 @@ public class StaffTraining{
 
 修改人员培训信息：/StaffTraining/modify
 	//POST
-	//前端：JSON数组[{name:xxx},{PersonnelTraining Object}]
+	//前端：JSON数组[{name:xxx},{StaffTraining Object}]
 	//后端：按name检索出匹配的对象，返回修改成功与否的提示信息
 
 查询人员培训信息：/StaffTraining/querybyname?name=xxx
@@ -104,7 +104,7 @@ public class StaffTesting{
 
 添加人员考核信息：/StaffTesting/addStaff
         //POST
-        //前端：一个完整的PersonnelTesting{name:xxx,time:xxx,...,auditTime:xxx}
+        //前端：一个完整的StaffTesting{name:xxx,time:xxx,...,auditTime:xxx}
         //后端：需要判断file是否为空，添加成功返回字符串“ok”
 
 删除指定人员考核信息：/StaffTesting/delete
@@ -114,7 +114,7 @@ public class StaffTesting{
 
 修改指定人员考核信息：/StaffTesting/modify
         //POST
-        //前端：JSON数组[{name:xxx},{personneltesting对象}]
+        //前端：JSON数组[{name:xxx},{StaffTesting对象}]
         //后端：返回“ok”
 
 查询指定人员考核信息：/StaffTesting/querybyname?name=xxx
@@ -182,13 +182,13 @@ public class StaffResigning {
     //POST
     //前端：一个完整的PostManage{name:xxx,title:xxx...resignDate:xxx}
     //后端：需要判断file是否为空，添加成功返回字符串"ok"
-删除指定离任人员：peoplemanagement/ResigningStaff/delete
+删除指定离任人员：/ResigningStaff/delete
     //POST
     //前端：{name:xxx}
     //后端：删除所有名字为xxx的人，返回"ok"
 修改指定离任人员：/StaffResigning/modified
     //POST
-    //前端：JSON数组，[{name:xxx},{ResigningStaff对象}]
+    //前端：JSON数组，[{name:xxx},{StaffResigning对象}]
     //后端：返回"ok"
 查询指定离任人员：/StaffResigning/querybyname?name=xxx
     //GET
