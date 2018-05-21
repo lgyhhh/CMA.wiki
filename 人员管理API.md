@@ -182,7 +182,7 @@ public class StaffResigning {
     //POST
     //前端：一个完整的PostManage{name:xxx,title:xxx...resignDate:xxx}
     //后端：需要判断file是否为空，添加成功返回字符串"ok"
-删除指定离任人员：/ResigningStaff/delete
+删除指定离任人员：/StaffResigning/delete
     //POST
     //前端：{name:xxx}
     //后端：删除所有名字为xxx的人，返回"ok"
