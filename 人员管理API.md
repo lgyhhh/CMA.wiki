@@ -153,7 +153,7 @@ public class StaffAppointment{
     //后端：删除所有名字为xxx的人，返回"ok"
 修改指定被授权人：/StaffAppointment/modify
     //POST
-    //前端：JSON数组，[{name:xxx},{PostManage对象}]
+    //前端：JSON数组，[{name:xxx},{StaffAppointment对象}]
     //后端：返回"ok"
 查询指定被授权人：/StaffAppointment/querybyname?name=xxx
     //GET
