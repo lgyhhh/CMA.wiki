@@ -186,7 +186,7 @@ public class StaffResigning {
     //POST
     //前端：{name:xxx}
     //后端：删除所有名字为xxx的人，返回"ok"
-修改指定离任人员：/StaffResigning/modified
+修改指定离任人员：/StaffResigning/modify
     //POST
     //前端：JSON数组，[{name:xxx},{StaffResigning对象}]
     //后端：返回"ok"
